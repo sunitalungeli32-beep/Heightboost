@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeightBoost — Jump Higher</title>
+<style>
+:root{--purple:#5420e8;--dark:#18133d;--muted:#68657b;--bg:#faf9ff;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--dark);background:var(--bg)}
+nav{height:72px;background:white;display:flex;align-items:center;padding:0 5%;gap:34px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;color:#17132f}.logo span{color:var(--purple)}
+nav a{color:#292542;text-decoration:none;font-weight:600}nav a.active{color:var(--purple);border-bottom:3px solid var(--purple);padding-bottom:7px}
+.nav-spacer{flex:1}.btn{border:0;border-radius:10px;padding:13px 23px;font-weight:800;cursor:pointer;font-size:15px}.outline{background:white;color:var(--purple);border:1px solid var(--purple)}.primary{background:var(--purple);color:white}
+.hero{min-height:340px;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#fff 45%,#eeeefa)}
+.hero-copy{padding:55px 8%}.hero h1{font-size:54px;line-height:.98;margin:0 0 20px}.hero p{font-size:19px;line-height:1.45;color:#55516a;max-width:570px}.hero-art{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.person{font-size:150px;filter:drop-shadow(0 12px 15px #aaa);transform:rotate(-5deg)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:white;padding:25px 7%;gap:12px}.benefit{text-align:center;border-right:1px solid #ddd;padding:8px}.benefit:last-child{border:0}.icon{font-size:28px;color:var(--purple)}.benefit b{display:block}.benefit small{color:var(--muted)}
+main{max-width:1180px;margin:42px auto;padding:0 22px}.programs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.program{padding:30px;border-radius:20px;background:linear-gradient(135deg,#f0e7ff,#fff);border:1px solid #e1d7ff}.program.jump{background:linear-gradient(135deg,#e8f0ff,#fff)}.program h2{margin:0 0 10px}.program p{color:var(--muted)}.program .btn{margin-top:10px}
+.section-title{text-align:center;font-size:34px;margin:48px 0 15px}.tabs{text-align:center;margin-bottom:24px}.tab{border:0;background:none;padding:10px 20px;font-weight:800;color:#777;cursor:pointer}.tab.active{color:var(--purple);border-bottom:3px solid var(--purple)}
+.content{display:grid;grid-template-columns:1fr 270px;gap:24px}.exercises{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.exercise{background:white;border:1px solid #e7e4ee;border-radius:15px;overflow:hidden}.exercise .pic{height:120px;background:linear-gradient(135deg,#ddd,#f7f7fa);display:flex;align-items:center;justify-content:center;font-size:55px}.exercise h3{font-size:16px;margin:12px 13px 5px}.exercise p{font-size:13px;color:var(--muted);margin:0 13px 12px}.tag{display:inline-block;background:#eee5ff;color:var(--purple);font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;margin:0 13px 14px}
+.goals{background:#fff;border:1px solid #bce8d7;border-radius:18px;padding:20px;height:max-content}.goals h3{margin-top:0}.goals label{display:block;margin:14px 0;font-size:14px}.progress{height:10px;background:#e4e0ed;border-radius:10px;overflow:hidden}.progress i{display:block;width:75%;height:100%;background:var(--purple)}
+.note{margin:30px 0;padding:16px 18px;background:#fff7df;border:1px solid #f0dc96;border-radius:12px;color:#55480f;font-size:14px;line-height:1.45}
+footer{margin-top:50px;background:#1d124b;color:white;padding:28px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:white;margin:0 10px;text-decoration:none}
+@media(max-width:800px){nav{gap:12px;padding:0 3%}nav a{display:none}.hero{grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:43px}.benefits{grid-template-columns:1fr 1fr}.programs,.content{grid-template-columns:1fr}.exercises{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.benefits,.exercises{grid-template-columns:1fr}.hero-copy{padding:42px 7%}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">⚡ <span>Height</span>Boost</div>
+  <a class="active" href="#">Home</a><a href="#height">Height Exercises</a><a href="#jump">Jump Training</a><a href="#programs">Programs</a><a href="#about">About</a>
+  <div class="nav-spacer"></div><button class="btn outline" onclick="alert('Demo login')">Login</button><button class="btn primary" onclick="startWorkout()">Sign Up</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Grow Taller.<br>Jump Higher.</h1>
+    <p>Mobility, posture, strength and explosive-power workouts designed to help you move better and improve your vertical jump.</p>
+    <button class="btn primary" onclick="startWorkout()">Get Started →</button>
+    <button class="btn outline" onclick="document.querySelector('#featured').scrollIntoView({behavior:'smooth'})">Browse Exercises</button>
+  </div>
+  <div class="hero-art"><div class="person">🏀</div></div>
+</section>
+
+<section class="benefits">
+  <div class="benefit"><div class="icon">↕</div><b>Posture & Mobility</b><small>Move taller and better</small></div>
+  <div class="benefit"><div class="icon">⚡</div><b>Improve Jump</b><small>Explosive power training</small></div>
+  <div class="benefit"><div class="icon">♡</div><b>Build Strength</b><small>Core & leg workouts</small></div>
+  <div class="benefit"><div class="icon">✓</div><b>Track Progress</b><small>Follow your routine</small></div>
+</section>
+
+<main>
+  <div id="programs" class="programs">
+    <div class="program" id="height">
+      <h2>Height & Mobility Program</h2><p>Stretching, posture, mobility and core exercises.</p>
+      <button class="btn primary" onclick="startRoutine('Mobility')">Start Mobility Workout</button>
+    </div>
+    <div class="program jump" id="jump">
+      <h2>Jump Training Program</h2><p>Plyometrics, leg power and landing mechanics.</p>
+      <button class="btn primary" onclick="startRoutine('Jump')">Start Jump Workout</button>
+    </div>
+  </div>
+
+  <div class="note"><b>Important:</b> Exercises cannot guarantee an increase in bone length or make you taller beyond your natural growth potential. This site focuses on posture, mobility, strength and jump performance. Train progressively and use good landing technique.</div>
+
+  <h2 class="section-title" id="featured">Featured Exercises</h2>
+  <div class="tabs"><button class="tab active" onclick="filterExercises('height',this)">Height / Mobility</button><button class="tab" onclick="filterExercises('jump',this)">Jump Exercises</button></div>
+  <div class="content">
+    <div class="exercises" id="exerciseGrid">
+      <article class="exercise" data-type="height"><div class="pic">🙆</div><h3>Dead Hang</h3><p>Grip, shoulder and spinal mobility.</p><span class="tag">Mobility</span></article>
+      <article class="exercise" data-type="height"><div class="pic">🧘</div><h3>Cobra Stretch</h3><p>Gentle spine and hip extension.</p><span class="tag">Mobility</span></article>
+      <article class="exercise" data-type="jump"><div class="pic">🏋️</div><h3>Jump Squats</h3><p>Build explosive lower-body power.</p><span class="tag">Jump</span></article>
+      <article class="exercise" data-type="jump"><div class="pic">🦵</div><h3>Calf Raises</h3><p>Strengthen the lower leg for jumping.</p><span class="tag">Jump</span></article>
+      <article class="exercise" data-type="height"><div class="pic">🤸</div><h3>Morning Stretch</h3><p>Full-body mobility routine.</p><span class="tag">Mobility</span></article>
+      <article class="exercise" data-type="jump"><div class="pic">⬆️</div><h3>Approach Jumps</h3><p>Practice controlled maximal jumps.</p><span class="tag">Jump</span></article>
+    </div>
+    <aside class="goals"><h3>Weekly Goals</h3><label>☑ 3 mobility sessions</label><label>☑ 2 jump sessions</label><label>☑ 1 strength session</label><label>☑ Recovery & sleep</label><div class="progress"><i></i></div><p><b>75%</b> complete</p></aside>
+  </div>
+</main>
+
+<footer id="about"><span>© 2026 HeightBoost</span><span><a href="#">Home</a><a href="#programs">Programs</a><a href="#about">About</a></span></footer>
+
+<script>
+function startWorkout(){document.querySelector('#programs').scrollIntoView({behavior:'smooth'});}
+function startRoutine(type){alert(type+' workout started! This demo can be connected to a full workout timer later.');}
+function filterExercises(type,button){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+  document.querySelectorAll('.exercise').forEach(x=>x.style.display=x.dataset.type===type?'block':'none');
+}
+filterExercises('height',document.querySelector('.tab.active'));
+</script>
+</body>
+</html>
